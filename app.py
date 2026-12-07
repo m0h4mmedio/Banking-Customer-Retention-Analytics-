@@ -215,12 +215,12 @@ st.sidebar.markdown("---")
 st.sidebar.info(f"Filtered Customers: {len(filtered_df):,} / {len(df):,}")
 
 # Main Dashboard
-st.title("Customer Engagement & Product Utilization Analytics")
-st.caption("Behavioral Retention Strategy & Relationship Strength Dashboard")
-
-if filtered_df.empty:
-    st.warning("No customers match these filters. Adjust the sidebar settings.")
-    st.stop()
+head_col1, head_col2 = st.columns([0.08, 0.92])
+with head_col1:
+    st.image("logo.svg", width=65)
+with head_col2:
+    st.title("Customer Engagement & Product Utilization Analytics")
+    st.caption("European Central Bank | Behavioral Retention Strategy & Relationship Strength Dashboard")
 
 # KPIs
 active_churn = filtered_df[filtered_df["IsActiveMember"] == 1]["Exited"].mean()
